@@ -10,9 +10,9 @@
     <h1>Pedra, Papel ou Tesoura</h1>
     <h2 id="frase">Escolha uma opção:</h2>
     <div id="area-escolha">
-        <img id="pedra" src="img/pedra.png" alt="Pedra">
-        <img id="papel" src="img/papel.png" alt="Papel">
-        <img id="tesoura" src="img/tesoura.png" alt="Tesoura">
+        <img id="pedra" onclick="select(0)" src="img/pedra.png" alt="Pedra">
+        <img id="papel" onclick="select(1)" src="img/papel.png" alt="Papel">
+        <img id="tesoura" onclick="select(2)" src="img/tesoura.png" alt="Tesoura">
     </div>
     <div id="area-resultado">
         <img id="jogador" src="img/pedra.png    " alt="Jogador">
@@ -20,5 +20,74 @@
         <br>
         <button id="botao">Recomeçar</button>
     </div>
+    <script>
+        //ELEMENTOS BÁSICOS DO PROJETO//
+        var frase = document.getElementById("frase");
+        var jogador = document.getElementById("jogador");
+        var pc = document.getElementById("pc");
+        var botao = document.getElementById("botao");
+        var areaEscolha = document.getElementById("area-escolha");
+        var areaResultado = document.getElementById("area-resultado");
+
+        //IMAGENS QUE USAMOS NO PROJETO//
+        var imagens_jogador = ["img/pedra.png", "img/papel.png", "img/tesoura.png"];
+                var imagens_pc = ["img/pc-pedra.png", "img/pc-papel.png", "img/pc-tesoura.png"];
+
+                //INDICE//
+
+                var index = 0;
+
+                //FUNÇÃO PARA EFEITO DAS IMAGENS//
+                function efeitoImagem() {
+                    jogador.src = imagens_jogador[index];
+                    pc.src = imagens_pc[index];
+
+                    index++;
+                    if (index === 3) {
+                        index = 0;
+                    }   
+                }
+                //CHAMADA DO EFEITO DE ESCOLHA//
+                var efeito = setInterval(efeitoImagem, 100);
+
+                //FUNÇÃO PRINCIPAL DE ESCOLHA//
+                function select(escolhaJogador) {
+                    //ESCONDER ÁREA DE OPÇÕES//
+                    areaEscolha.style.display = "none";
+                    //MOSTRAR ÁREA DE RESULTADO//
+                    areaResultado.style.display = "block";
+
+                    //COMEÇAR CONTADOR EM 3//
+                    frase.textContent = "3";
+
+                    //ATIVAR CRONOMETRO//
+                    var tempo = setInterval(() => {
+                        var cronometro = parseInt(frase.textContent);
+                        cronometro--;
+                        frase.textContent = cronometro;
+
+                        //PARAR QUANDO CHEGAR EM 0//
+                        if (cronometro === 0) {
+                            clearInterval(tempo);
+                            clearInterval(efeito);
+                        }
+
+                    }, 1000);
+                    //REGRAS DO JOGO//
+                    setTimeout(() => {
+                        // Lógica das regras do jogo
+
+                        //RANDOMIZAR A ESCOLHA DO PC//
+                        var escolhaPc = Math.floor(Math.random() * 3);
+                        
+                        //MOSTRAR A ESCOLHA DO PC//
+                        pc.src = imagens_pc[escolhaPc];
+
+                        //MOSTRAR A ESCOLHA DO JOGADOR//
+                        jogador.src = imagens_jogador[escolhaJogador];
+                    }, 3000);
+                }
+
+    </script>
 </body>
 </html>

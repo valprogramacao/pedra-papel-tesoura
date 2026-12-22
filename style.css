@@ -4,6 +4,7 @@ body {
 }
 img {
     border: 1px solid #eee;
+    cursor: pointer;
 }
 
 #botao {
@@ -12,4 +13,14 @@ img {
     padding: 10px 20px;
     color: white;
     border-radius: 5px;
+    cursor: pointer;
+    display:none;
+    margin:auto;
+}
+#botao:hover {
+    background:rgb(7, 66, 7);
+}
+
+#area-resultado {
+    display: none;
 }
