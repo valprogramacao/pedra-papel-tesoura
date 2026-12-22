@@ -18,7 +18,7 @@
         <img id="jogador" src="img/pedra.png    " alt="Jogador">
         <img id="pc" src="img/pc-papel.png" alt="pc">
         <br>
-        <button id="botao">Recomeçar</button>
+        <button id="botao" onclick="location.reload(true)">Recomeçar</button>
     </div>
     <script>
         //ELEMENTOS BÁSICOS DO PROJETO//
@@ -85,9 +85,40 @@
 
                         //MOSTRAR A ESCOLHA DO JOGADOR//
                         jogador.src = imagens_jogador[escolhaJogador];
+
+                        //VERIFICAR  SE FOI EMPATE//
+                        if(escolhaJogador === escolhaPc){
+                            frase.textContent = "Empatou!";
+                            botao.style.display = "block";
+                            return false;
+                        }
+                        //VERIFICAR VITÓRIA//
+
+                        switch(escolhaJogador){
+                            case 0: //escolheu pedra//
+                                escolhaPc === 2 ? frase.textContent = "Jogador venceu!" : frase.textContent = "PC venceu!";
+                                 botao.style.display = "block";
+                                   break;
+                                
+                                
+                            case 1: //escolheu papel//
+                                escolhaPc === 0 ? frase.textContent = "Jogador venceu!" : frase.textContent = "PC venceu!";
+                                 botao.style.display = "block";
+                                   break;
+                            
+                            
+                            case 2: //escolheu tesoura//
+                                escolhaPc === 1 ? frase.textContent = "Jogador venceu!" : frase.textContent = "PC venceu!";
+                                 botao.style.display = "block";
+                                   break;
+                                   default:
+                                    alert('Escolha Inválida!');
+                        }
                     }, 3000);
                 }
+                
 
+    
     </script>
 </body>
 </html>
